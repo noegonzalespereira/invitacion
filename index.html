@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Invitación Noemi Gonzales</title>
-<meta name="description" content="Te invito a mi acto de graduación como Ingeniera de Sistemas. Toca el sello para abrir tu invitación.">
+<meta name="description" content="Te invito a mi acto de colación como Ingeniera de Sistemas. Toca el sello para abrir tu invitación.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Mi graduación · Noemi Gonzales Pereira">
 <meta property="og:description" content="Tienes una invitación. Toca el sello para abrirla.">
@@ -66,6 +66,11 @@ img{display:block;-webkit-user-drag:none;user-select:none}
   box-shadow:0 1px 3px rgba(50,35,25,.28),inset 0 0 0 1px rgba(255,255,255,.6);will-change:transform;
   transition:transform 1.15s cubic-bezier(.35,.7,.25,1) .55s;
 }
+.letter{display:flex;flex-direction:column;align-items:center;padding-top:9%;text-align:center}
+.letter small{font:500 clamp(8px,2.4vw,11px)/1 var(--sans);letter-spacing:.42em;text-transform:uppercase;color:var(--brown);padding-left:.42em}
+.letter b{font:400 clamp(28px,8.6vw,42px)/1.15 var(--display);color:var(--gold-deep)}
+.letter em{font:600 clamp(16px,5vw,22px)/1 var(--serif);letter-spacing:.2em;color:var(--gold-deep);margin-top:8px;padding-left:.2em;font-style:normal}
+.letter i{width:44%;height:1px;margin:8px 0 10px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
 .sombraV{z-index:3}
 .bolsillo{z-index:4}
 .solapaSombra{z-index:5;filter:brightness(0) blur(7px);opacity:.38;transform:translateY(9px);transition:opacity .3s}
@@ -131,11 +136,33 @@ img{display:block;-webkit-user-drag:none;user-select:none}
 .cierre{font:italic 500 23px/1.45 var(--serif);text-wrap:balance;max-width:340px;margin:0 auto;color:var(--brown)}
 .firma{font:400 54px/1.1 var(--display);margin-top:8px;color:var(--brown)}
 
+/* ---------- Animaciones ---------- */
+@keyframes brillo{0%,55%{background-position:150% 0,0 0}100%{background-position:-50% 0,0 0}}
+/* 2) texto de la carta: entra de a poco mientras sube */
+.letter>*{opacity:0;transform:translateY(8px);transition:opacity .7s ease,transform .7s ease}
+.env.open .letter>*{opacity:1;transform:none}
+.env.open .letter b{transition-delay:.8s}
+.env.open .letter i{transition-delay:1s}
+.env.open .letter small{transition-delay:1.15s}
+.env.open .letter em{transition-delay:1.3s}
+/* 5) el sello late */
+@keyframes late{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.seal img{animation:late 2.2s ease-in-out infinite}
+.env.open .seal img{animation:none}
+/* 6) "Ingeniera de Sistemas" se revela como escrito */
+@keyframes escribe{from{opacity:1;clip-path:inset(-15% 100% -15% -5%)}to{opacity:1;clip-path:inset(-15% -5% -15% -5%)}}
+.show .titulo.rv{animation:escribe 2s cubic-bezier(.45,.05,.35,1) both;animation-delay:calc(var(--d,0s) + .2s)}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}
   .rv{opacity:1}
 }
 .llego{font:400 clamp(30px,9vw,40px)/1.1 var(--display);color:var(--gold-deep);margin:4px 0 14px}
+.acto{display:flex;flex-direction:column;align-items:center;gap:2px;margin:0 0 14px}
+.acto span{font:500 13px/1 var(--sans);letter-spacing:.5em;text-transform:uppercase;color:var(--gold-deep);padding-left:.5em}
+.acto strong{font:700 clamp(34px,10.5vw,50px)/1.1 var(--serif);letter-spacing:.14em;text-transform:uppercase;padding-left:.14em;
+  background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.95) 50%,transparent 58%) 150% 0/250% 100% no-repeat,linear-gradient(180deg,var(--gold-light) 0%,var(--gold) 45%,var(--gold-deep) 100%);animation:brillo 2.1s ease-in-out 2.4s infinite;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 1px 0 rgba(62,39,35,.25))}
+.acto::before,.acto::after{content:"";width:90px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
 .eyebrow{letter-spacing:.16em!important;line-height:1.9!important}
 .titulo{font-size:clamp(50px,15vw,74px)!important;line-height:1.02!important}
 #petalos{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
@@ -172,7 +199,7 @@ img{display:block;-webkit-user-drag:none;user-select:none}
   <div class="stage">
     <div class="env" id="env">
       <img class="cap liner" src="img/sobre-forro.webp" alt="" aria-hidden="true">
-      <div class="letter"></div>
+      <div class="letter"><b>Estás invitado a mi</b><i></i><small>Acto de colación</small><em>11 · 12 · 2026</em></div>
       <img class="cap sombraV" src="img/sobre-sombra.webp" alt="" aria-hidden="true">
       <img class="cap bolsillo" src="img/sobre-bolsillo.webp" alt="" aria-hidden="true">
       <img class="cap solapaSombra" src="img/sobre-solapa.webp" alt="" aria-hidden="true">
@@ -194,7 +221,11 @@ img{display:block;-webkit-user-drag:none;user-select:none}
     <img class="flores aba" src="img/magnolias-abajo.webp" alt="" aria-hidden="true">
 
     <p class="llego rv" style="--d:.15s">¡Llegó el gran día!</p>
-    <p class="eyebrow rv" style="--d:.25s">Con mucha alegría te invito<br>a acompañarme en mi acto<br>de graduación como</p>
+    <p class="eyebrow rv" style="--d:.25s"><br>Con mucha alegría te invito<br>a acompañarme en mi </p>
+
+    <p class="acto rv" style="--d:.2s"><span>Acto de</span><strong>Colación</strong></p>
+        <p class="eyebrow rv" style="--d:.25s">como : </p>
+    <!-- <p class="eyebrow rv" style="--d:.25s">Con mucha alegría te invito<br>a acompañarme en mi acto<br>de colación como</p> -->
     <h1 class="titulo rv" style="--d:.4s">Ingeniera<br>de Sistemas</h1>
     <p class="nombre rv" style="--d:.6s">Noemi Noelia<br>Gonzales Pereira</p>
 
@@ -205,7 +236,6 @@ img{display:block;-webkit-user-drag:none;user-select:none}
       <p class="fecha">Viernes 11 de diciembre de 2026</p>
       <p class="hora">10:00<small>a. m.</small></p>
       <p class="lugar">Salón de la Facultad de Tecnología</p>
-      <p class="dir">Sucre, Bolivia</p>
       <a class="btn" id="mapa-acto" target="_blank" rel="noopener" href="https://maps.app.goo.gl/QnxbL7pL59iKW38w5">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>
         Cómo llegar
@@ -219,7 +249,7 @@ img{display:block;-webkit-user-drag:none;user-select:none}
       <p class="fecha">Cena y fiesta · Mismo día</p>
       <p class="hora">19:00<small>hrs</small></p>
       <p class="lugar">En mi domicilio</p>
-      <p class="dir">Calle Alejandro Guardia #4<br>Sucre, Bolivia</p>
+      <p class="dir">Calle Alejandro Guardia #4<br>Zona: Bajo mesa verde</p>
       <a class="btn" id="mapa-fiesta" target="_blank" rel="noopener" href="https://maps.app.goo.gl/fFSvN67X1akMNeqS7">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>
         Cómo llegar
@@ -268,7 +298,7 @@ img{display:block;-webkit-user-drag:none;user-select:none}
       document.body.classList.remove('locked');
       window.scrollTo(0,0);
       intro.classList.add('gone');
-    }, reduce?100:1900);
+    }, reduce?100:2200);
   }
   env.addEventListener('click',abrir);
   seal.addEventListener('click',function(e){e.stopPropagation();abrir();});
