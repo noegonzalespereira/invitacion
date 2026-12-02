@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invitación Noemi Gonzales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* Sobre real (foto) con solapa en relieve y sello de cera dorada con birrete.
+   Tarjeta sobre el fondo gris marfil con magnolias. Letras en café, detalles dorados. */
+:root{
+  --fondo:#f2eeeb;
+  --fondo2:#e6dfd8;
+  --gold:#c9a22f;
+  --gold-deep:#8f741a;
+  --gold-light:#ecd68a;
+  --brown:#3e2723;
+  --display:'Great Vibes','Snell Roundhand',cursive;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Jost','Helvetica Neue',Arial,sans-serif;
+  --grano:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .2 0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--fondo2);color:var(--brown);font-family:var(--serif);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.locked{overflow:hidden}
+svg.defs{position:absolute;width:0;height:0}
+img{display:block;-webkit-user-drag:none;user-select:none}
+
+/* ---------- Pantalla del sobre ---------- */
+#intro{
+  position:fixed;inset:0;z-index:5;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:16px;
+  background:var(--fondo);transition:opacity .8s ease,visibility 0s .8s;
+}
+#intro.gone{opacity:0;visibility:hidden;pointer-events:none}
+#intro::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(75% 60% at 50% 48%,transparent 55%,rgba(90,70,50,.16))}
+.mag{position:absolute;pointer-events:none;height:auto}
+.mag.izq{top:0;left:0;width:min(56vw,330px)}
+.mag.abj{bottom:0;right:0;width:min(100vw,560px)}
+.toca{position:absolute;left:0;right:0;top:calc(100% + 44px);text-align:center;z-index:2;
+  font:500 11px/1 var(--sans);letter-spacing:.42em;text-transform:uppercase;color:var(--brown);opacity:.6;transition:opacity .3s}
+.opened .toca{opacity:0}
+.stage{position:relative;z-index:1;--w:min(88vw,440px);perspective:1600px}
+.stage::after{content:"";position:absolute;left:3%;right:3%;bottom:-26px;height:46px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(50,35,25,.42),transparent);z-index:-1}
+.env{position:relative;width:var(--w);height:calc(var(--w)*.7354);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cap{position:absolute;inset:0;width:100%;height:100%}
+.liner{z-index:1;box-shadow:0 20px 40px -14px rgba(50,35,25,.55)}
+.letter{
+  position:absolute;left:6%;right:6%;top:6%;height:86%;z-index:2;background:var(--grano),linear-gradient(180deg,#faf6ef,#efe8dc);
+  box-shadow:0 1px 3px rgba(50,35,25,.28),inset 0 0 0 1px rgba(255,255,255,.6);will-change:transform;
+  transition:transform 1.15s cubic-bezier(.35,.7,.25,1) .55s;
+}
+.sombraV{z-index:3}
+.bolsillo{z-index:4}
+.solapaSombra{z-index:5;filter:brightness(0) blur(7px);opacity:.38;transform:translateY(9px);transition:opacity .3s}
+.flap{position:absolute;inset:0;z-index:6;transform-origin:50% 0;transform-style:preserve-3d;will-change:transform;
+  transition:transform 1s cubic-bezier(.5,0,.2,1),z-index 0s .5s}
+.flap img{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flap .atras{transform:rotateX(180deg)}
+.seal{
+  position:absolute;left:50.5%;top:71.1%;width:21.4%;transform:translate(-50%,-50%);z-index:8;border:0;padding:0;background:none;cursor:pointer;
+  transition:opacity .35s ease,transform .45s ease;filter:drop-shadow(0 5px 6px rgba(40,28,15,.5));
+}
+.seal img{width:100%;height:auto}
+.seal:hover{transform:translate(-50%,-50%) scale(1.03)}
+.seal:focus-visible{outline:3px solid var(--brown);outline-offset:4px;border-radius:50%}
+.env.open .flap{transform:rotateX(180deg);z-index:1}
+.env.open .letter{transform:translateY(-60%) rotate(-1deg)}
+.env.open .solapaSombra{opacity:0}
+.env.open .seal{opacity:0;transform:translate(-50%,-62%) scale(1.08);pointer-events:none}
+
+/* ---------- Invitación ---------- */
+#invitacion{position:relative;z-index:2;display:none;background:var(--fondo)}
+#invitacion.show{display:block}
+.card{
+  --cw:min(100vw,540px);
+  position:relative;max-width:540px;min-height:100vh;margin:0 auto;text-align:center;overflow:hidden;
+  padding:calc(var(--cw)*.5) 28px calc(var(--cw)*.46);background:var(--fondo);
+}
+@media (min-width:600px){#invitacion{padding:24px 12px;background:var(--fondo2)}.card{min-height:0;box-shadow:0 28px 55px -24px rgba(50,35,25,.4)}}
+.show .card{animation:aparece .9s ease-out both}
+@keyframes aparece{from{opacity:0}to{opacity:1}}
+.flores{position:absolute;left:0;width:100%;height:auto;pointer-events:none}
+.flores.arr{top:0;-webkit-mask-image:linear-gradient(#000 92%,transparent);mask-image:linear-gradient(#000 92%,transparent)}
+.flores.aba{bottom:0;-webkit-mask-image:linear-gradient(transparent,#000 8%);mask-image:linear-gradient(transparent,#000 8%)}
+.rv{opacity:0}
+.show .rv{animation:sube .8s ease-out both;animation-delay:calc(var(--d,0s)*.4 + .3s)}
+@keyframes sube{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.eyebrow{font:500 11px/1.6 var(--sans);letter-spacing:.38em;text-transform:uppercase;color:var(--brown)}
+.titulo{font:400 clamp(60px,18vw,88px)/1.05 var(--display);color:var(--brown);margin:6px 0 4px;padding-bottom:6px}
+.nombre{font:600 clamp(19px,5.4vw,25px)/1.45 var(--serif);letter-spacing:.24em;text-transform:uppercase;color:var(--brown)}
+.carrera{font:italic 500 24px/1.3 var(--serif);color:var(--gold-deep);margin-top:8px}
+.divider{margin:26px auto 22px;width:min(230px,70%)}
+.divider svg{width:100%;height:auto;display:block}
+.evento{padding:2px 4px}
+.evento h2{font:400 clamp(44px,13vw,58px)/1.1 var(--display);color:var(--brown);margin-bottom:4px}
+.fecha{font:500 12.5px/1.7 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--brown)}
+.hora{font:500 clamp(54px,15vw,72px)/1.05 var(--serif);color:var(--brown);margin:6px 0 0;font-variant-numeric:lining-nums tabular-nums}
+.hora small{font:500 13px var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--gold-deep);margin-left:8px}
+.lugar{font:600 24px/1.25 var(--serif);margin-top:8px;color:var(--brown)}
+.dir{font:400 15px/1.6 var(--sans);color:var(--brown);margin-top:4px}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;margin-top:20px;padding:14px 28px;border-radius:999px;text-decoration:none;
+  font:500 12px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold-light);
+  background:var(--brown);border:1.5px solid var(--gold);box-shadow:0 10px 20px -8px rgba(62,39,35,.6);
+  transition:transform .25s ease,filter .25s ease;
+}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.2)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn svg{width:16px;height:16px;flex:none}
+.cuenta{display:flex;justify-content:center;gap:12px;margin-top:4px}
+.cuenta div{min-width:72px;padding:12px 6px 10px;border:1px solid var(--gold);border-radius:0 12px 0 12px;background:rgba(255,255,255,.45)}
+.cuenta b{display:block;font:600 34px/1 var(--serif);color:var(--brown);font-variant-numeric:lining-nums tabular-nums}
+.cuenta i{display:block;margin-top:6px;font:500 10px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;font-style:normal;color:var(--gold-deep)}
+.cierre{font:italic 500 23px/1.45 var(--serif);text-wrap:balance;max-width:340px;margin:0 auto;color:var(--brown)}
+.firma{font:400 54px/1.1 var(--display);margin-top:8px;color:var(--brown)}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}
+  .rv{opacity:1}
+}
+.llego{font:400 clamp(30px,9vw,40px)/1.1 var(--display);color:var(--gold-deep);margin:4px 0 14px}
+.eyebrow{letter-spacing:.16em!important;line-height:1.9!important}
+.titulo{font-size:clamp(50px,15vw,74px)!important;line-height:1.02!important}
+#petalos{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.petalo{position:absolute;top:-30px;width:var(--s);height:calc(var(--s)*1.35);border-radius:80% 0 80% 20%;background:radial-gradient(circle at 30% 30%,#fffdf8,#efe5d3 70%,#d9c7a5);box-shadow:0 1px 3px rgba(60,40,20,.18);opacity:0;animation:cae var(--t) linear var(--dl) infinite}
+.petalo.o{background:radial-gradient(circle at 30% 30%,#f3dfa4,#d4af37 80%)}
+@keyframes cae{0%{opacity:0;transform:translate(0,0) rotate(0) rotateX(0)}8%{opacity:.9}50%{transform:translate(var(--x1),55vh) rotate(180deg) rotateX(160deg)}92%{opacity:.8}100%{opacity:0;transform:translate(var(--x2),108vh) rotate(380deg) rotateX(320deg)}}
+@media (prefers-reduced-motion:reduce){#petalos{display:none}}
+</style>
+</head>
+<body class="locked">
+
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gw" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8f741a"/><stop offset=".3" stop-color="#c9a22f"/>
+      <stop offset=".5" stop-color="#ecd68a"/><stop offset=".75" stop-color="#c9a22f"/><stop offset="1" stop-color="#8f741a"/>
+    </linearGradient>
+    <symbol id="estrella" viewBox="-10 -10 20 20">
+      <path d="M0 -9.5 C.9 -3.2 3.2 -.9 9.5 0 C3.2 .9 .9 3.2 0 9.5 C-.9 3.2 -3.2 .9 -9.5 0 C-3.2 -.9 -.9 -3.2 0 -9.5Z" fill="url(#gw)" stroke="#8f741a" stroke-width=".5"/>
+    </symbol>
+    <symbol id="sep" viewBox="0 0 200 20">
+      <path d="M0 10 H84" stroke="#c9a22f" stroke-width="1.1"/><path d="M116 10 H200" stroke="#c9a22f" stroke-width="1.1"/>
+      <path d="M88 10 l4 -3 l4 3 l-4 3Z M104 10 l4 -3 l4 3 l-4 3Z" fill="#c9a22f"/>
+      <use href="#estrella" x="90" y="0" width="20" height="20"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- Pantalla del sobre -->
+<section id="intro" aria-label="Sobre de la invitación">
+  <img class="mag izq" src="img/magnolias-izquierda.webp" alt="" aria-hidden="true">
+  <img class="mag abj" src="img/magnolias-abajo.webp" alt="" aria-hidden="true">
+
+  <div class="stage">
+    <div class="env" id="env">
+      <img class="cap liner" src="img/sobre-forro.webp" alt="" aria-hidden="true">
+      <div class="letter"></div>
+      <img class="cap sombraV" src="img/sobre-sombra.webp" alt="" aria-hidden="true">
+      <img class="cap bolsillo" src="img/sobre-bolsillo.webp" alt="" aria-hidden="true">
+      <img class="cap solapaSombra" src="img/sobre-solapa.webp" alt="" aria-hidden="true">
+      <div class="flap">
+        <img src="img/sobre-solapa.webp" alt="" aria-hidden="true">
+        <img class="atras" src="img/sobre-solapa-interior.webp" alt="" aria-hidden="true">
+      </div>
+      <button class="seal" id="seal" type="button" aria-label="Abrir la invitación"><img src="img/sello.webp" alt=""></button>
+    </div>
+    <div class="toca">Toca el sello</div>
+  </div>
+</section>
+
+<!-- Invitación -->
+<div id="petalos" aria-hidden="true"></div>
+<main id="invitacion">
+  <article class="card">
+    <img class="flores arr" src="img/magnolias-arriba.webp" alt="" aria-hidden="true">
+    <img class="flores aba" src="img/magnolias-abajo.webp" alt="" aria-hidden="true">
+    <p class="llego rv" style="--d:.15s">¡Llegó el gran día!</p>
+    <p class="eyebrow rv" style="--d:.25s">Con mucha alegría te invito<br>a acompañarme en mi acto<br>de graduación como</p>
+    <h1 class="titulo rv" style="--d:.4s">Ingeniera<br>de Sistemas</h1>
+    <p class="nombre rv" style="--d:.6s">Noemi Noelia<br>Gonzales Pereira</p>
+
+    <div class="divider rv" style="--d:.85s"><svg viewBox="0 0 200 20" aria-hidden="true"><use href="#sep"/></svg></div>
+
+    <section class="evento rv" style="--d:1s" aria-labelledby="h-acto">
+      <h2 id="h-acto">El acto</h2>
+      <p class="fecha">Viernes 11 de diciembre de 2026</p>
+      <p class="hora">10:00<small>a. m.</small></p>
+      <p class="lugar">Salón de la Facultad de Tecnología</p>
+      <a class="btn" id="mapa-acto" target="_blank" rel="noopener" href="https://maps.app.goo.gl/QnxbL7pL59iKW38w5">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        Cómo llegar
+      </a>
+    </section>
+
+    <div class="divider rv" style="--d:1.15s"><svg viewBox="0 0 200 20" aria-hidden="true"><use href="#sep"/></svg></div>
+
+    <section class="evento rv" style="--d:1.3s" aria-labelledby="h-fiesta">
+      <h2 id="h-fiesta">La celebración</h2>
+      <p class="fecha">Cena y fiesta · Mismo día</p>
+      <p class="hora">19:00<small>hrs</small></p>
+      <p class="lugar">En mi domicilio</p>
+      <p class="dir">Calle Alejandro Guardia #4</p>
+      <a class="btn" id="mapa-fiesta" target="_blank" rel="noopener" href="https://maps.app.goo.gl/fFSvN67X1akMNeqS7">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        Cómo llegar
+      </a>
+    </section>
+
+    <div class="divider rv" style="--d:1.45s"><svg viewBox="0 0 200 20" aria-hidden="true"><use href="#sep"/></svg></div>
+
+    <section class="rv" style="--d:1.6s" aria-label="Cuenta regresiva">
+      <p class="eyebrow" id="cuenta-titulo" style="margin-bottom:14px">Faltan</p>
+      <div class="cuenta" id="cuenta">
+        <div><b id="c-d">--</b><i>días</i></div>
+        <div><b id="c-h">--</b><i>horas</i></div>
+        <div><b id="c-m">--</b><i>min</i></div>
+      </div>
+    </section>
+
+    <div class="divider rv" style="--d:1.75s"><svg viewBox="0 0 200 20" aria-hidden="true"><use href="#sep"/></svg></div>
+
+    <p class="cierre rv" style="--d:1.9s">Tu compañía hará este día<br>aún más especial.</p>
+  </article>
+</main>
+
+<script>
+(function(){
+  var env=document.getElementById('env'),
+      intro=document.getElementById('intro'),
+      inv=document.getElementById('invitacion'),
+      seal=document.getElementById('seal'),
+      reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+      opened=false;
+
+  /* 0 s: el sello se suelta y la solapa se abre · 0,55 s: la carta sube · 1,9 s: el sobre se disuelve y llega la invitación */
+
+  (function(){var c=document.getElementById('petalos');if(!c)return;
+    for(var i=0;i<16;i++){var p=document.createElement('i');p.className='petalo'+(i%5==0?' o':'');
+      p.style.cssText='left:'+(Math.random()*100)+'%;--s:'+(9+Math.random()*9)+'px;--t:'+(9+Math.random()*7)+'s;--dl:'+(Math.random()*9)+'s;--x1:'+(Math.random()*80-40)+'px;--x2:'+(Math.random()*160-80)+'px';
+      c.appendChild(p);}
+  })();
+  function abrir(){
+    if(opened)return; opened=true;
+    env.classList.add('open');
+    intro.classList.add('opened');
+    setTimeout(function(){
+      inv.classList.add('show');
+      document.body.classList.remove('locked');
+      window.scrollTo(0,0);
+      intro.classList.add('gone');
+    }, reduce?100:1900);
+  }
+  env.addEventListener('click',abrir);
+  seal.addEventListener('click',function(e){e.stopPropagation();abrir();});
+
+  /* Cuenta regresiva hasta el acto: 11 dic 2026, 10:00 (hora de Bolivia, UTC-4) */
+  var meta=new Date('2026-12-11T10:00:00-04:00').getTime();
+  function pad(n){return n<10?'0'+n:''+n}
+  function tick(){
+    var ms=meta-Date.now();
+    if(ms<=0){
+      document.getElementById('cuenta').style.display='none';
+      document.getElementById('cuenta-titulo').textContent='¡Hoy es el gran día!';
+      return;
+    }
+    var m=Math.floor(ms/60000);
+    document.getElementById('c-d').textContent=Math.floor(m/1440);
+    document.getElementById('c-h').textContent=pad(Math.floor(m%1440/60));
+    document.getElementById('c-m').textContent=pad(m%60);
+  }
+  tick(); setInterval(tick,30000);
+})();
+</script>
+</body>
+</html>
